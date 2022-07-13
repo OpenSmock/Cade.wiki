@@ -24,3 +24,12 @@ It's also possible to specified a specific label for the window with:
 view := CadeView new open: 'My first CadeView :)' size: 800@800.
 ```
 
+# Adding a shape to your view
+
+Currently, our window doesn't display anything. Because the `model` of the view is empty. You can inspect the model with an inspector, there are multiple ways to do it. I will show you one of them. Select the `view` in the playground, right clic on it and use `Inspect It`.
+
+-- Ici GIF de l'opération --
+
+In the inspector select the `model`. A custom inspector tab call `Cade - Tree` should be visible. It's currently empty because we do not have any shape in our model.
+
+-- Ici GIF de l'opération --
