@@ -1,8 +1,6 @@
-# Create your first view in Cade
-
 In this section we will see how to create a new view in Cade and add shapes to it.
 
-## Opening a CadeView
+# Opening a CadeView
 
 First open a Playground in your Pharo instance and run the code bellow:
 
