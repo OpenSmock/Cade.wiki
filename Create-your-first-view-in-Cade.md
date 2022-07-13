@@ -10,7 +10,7 @@ view := CadeView new open.
 
 A window labeled `Cade View` should open in the current world. This window will diplay the graphics of your application and also will be used to interract with the event associated with your view.
 
-There are differents way to open a CadeView in the current World. For instance, it's possible to specified a size for the window with:
+There are differents options to open a CadeView in the current World. For instance, it's possible to specified a size for the window with:
 
 ```st
 view := CadeView new openSize: 800@800.
