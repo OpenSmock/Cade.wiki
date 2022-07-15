@@ -24,11 +24,12 @@ view := CadeView new open: 'My first CadeView :)' size: 800@800.
 
 Currently, our window doesn't display anything. Because the `model` of the view is empty. You can inspect the model with an inspector, there are multiple ways to do it. I will show you one of them. Select the `view` in the playground, right clic on it and use `Inspect It`.
 
--- Ici GIF de l'opération --
+https://user-images.githubusercontent.com/34318678/179202265-52f651be-6356-488f-8114-b172339b3ed7.mp4
+
 
 In the inspector select the `model`. A custom inspector tab call `Cade - Tree` should be visible. It's currently empty because we do not have any shape in our model.
 
--- Ici GIF de l'opération --
+https://user-images.githubusercontent.com/34318678/179202214-cba2b7a1-36d9-45d3-931d-18f94ce8109b.mp4
 
 # Adding a shape to your view
 
