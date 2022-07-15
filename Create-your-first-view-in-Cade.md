@@ -33,4 +33,20 @@ https://user-images.githubusercontent.com/34318678/179202214-cba2b7a1-36d9-45d3-
 
 # Adding a shape to your view
 
+There is multiple way to add a Shape to the `CadeView`. We can use the method `addShape:`.
+
+```st
+view := CadeView new open.
+
+"Adding a basic shape to the view"
+shape := CadeShapeLeaf2D shape: (0@0 extent: 50@100).
+shape fillColor: (Color blue).
+
+view addShape: shape.
+```
+
+https://user-images.githubusercontent.com/34318678/179204157-dea61791-ad99-4b5e-8a10-70353519f472.mp4
+
+
+
 
