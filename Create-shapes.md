@@ -93,7 +93,8 @@ shape := CadeShapeLeaf2D shape: (0@0 extent: 20@20).
 shape fillColor: (Color yellow).
 container2 addShape: shape.
 ```
-![image](https://user-images.githubusercontent.com/34318678/179545826-8c839fa1-104e-4ab6-a4bf-b865257283d4.png)
+
+![image](https://user-images.githubusercontent.com/34318678/179550599-1a60d3d3-bc1a-456d-a2bd-92304be2f070.png)
 
 ![image](https://user-images.githubusercontent.com/34318678/179546027-4dd6d106-ef10-424a-bf42-03781a7b2f93.png)
 
