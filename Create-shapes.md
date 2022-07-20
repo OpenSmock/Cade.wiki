@@ -150,7 +150,33 @@ shape fillColor: color.
 ![image](https://user-images.githubusercontent.com/34318678/179925711-ab670867-b24e-4683-9c8e-6f10fe0fe724.png)
 ![image](https://user-images.githubusercontent.com/34318678/179929322-f0012f2a-1223-4512-8ac8-a75c15fd66fd.png)
 
+### Change the stroke style
 
+There are 2 methods to change the stroke arround a shape:
+* `strokeColor:` to just add a simple stroke arround the shape with a default size of 1 pixel.
+* `strokeColor:width:` to add a stroke and to precise it's size.
+
+```st
+view := CadeView new open.
+
+default := CadeShapeLeaf2D shape: (CadeCircle center: 100@200 radius: 25).
+default fillColor: (Color blue).
+view addShape: default.
+
+shape1 := CadeShapeLeaf2D shape: (CadeCircle center: 200@100 radius: 50).
+shape1 fillColor: (Color red).
+view addShape: shape1.
+
+shape2 := CadeShapeLeaf2D shape: (CadeCircle center: 200@300 radius: 50).
+shape2 fillColor: (Color red).
+view addShape: shape2.
+
+default strokeColor: Color black.
+shape1 strokeColor: Color black width: 40. 
+shape2 strokeColor: Color black translucent width: 40. 
+```
+
+![image](https://user-images.githubusercontent.com/34318678/179937979-f9a5741a-8e31-4eaf-9481-eeebb295ce99.png)
 
 
 ## Modifying the position of a shape
