@@ -180,6 +180,11 @@ shape2 strokeColor: Color black translucent width: 40.
 
 ![image](https://user-images.githubusercontent.com/34318678/179937979-f9a5741a-8e31-4eaf-9481-eeebb295ce99.png)
 
+Important to note, the interraction of a stroked shape is arround the shape and not arround the shape and the stroke. As an example:
+
+![Pharo_VvQdgUwIRU](https://user-images.githubusercontent.com/34318678/179940066-0fcf1451-1a00-4383-8024-0ed52b5a87b6.gif)
+
+
 
 ## Modifying the position of a shape
 
