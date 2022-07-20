@@ -156,6 +156,8 @@ There are 2 methods to change the stroke arround a shape:
 * `strokeColor:` to just add a simple stroke arround the shape with a default size of 1 pixel.
 * `strokeColor:width:` to add a stroke and to precise it's size.
 
+You can add any color you want from `Color` or `AthensCairoGradientPaint`.
+
 ```st
 view := CadeView new open.
 
