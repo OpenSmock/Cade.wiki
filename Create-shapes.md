@@ -58,6 +58,101 @@ In the screenshot bellow, we can observe the basic form we can display with Cade
 
 ## Modifying the color and the stroke
 
+### Change the fill color of a shape
+
+To change the color that fill the shape you have to use the method `fillColor:`. We will see different way to use this method:
+
+* with `Color`
+* with `AthensCairoGradientPaint`
+
+#### With Color
+
+We can directly use the default color object of Pharo.
+
+```st
+view := CadeView new open.
+
+"Create shapes and add them to the view."
+shape1 := CadeShapeLeaf2D shape: (0@0 extent: 200@200).
+view addShape: shape1.
+shape2 := CadeShapeLeaf2D shape: (50@50 extent: 200@200).
+view addShape: shape2.
+shape3 := CadeShapeLeaf2D shape: (100@100 extent: 200@200).
+view addShape: shape3.
+shape4 := CadeShapeLeaf2D shape: (150@150 extent: 200@200).
+view addShape: shape4.
+
+"Simple blue color"
+shape1 fillColor: (Color blue).
+
+"From a hexadecimal value"
+shape2 fillColor: (Color fromHexString: 'B00778').
+
+"From RGB value"
+shape3 fillColor: (Color r: 0.1 g: 0.2 b: 0.3).
+
+"With transparency added"
+shape4 fillColor: (Color green alpha: 0.3).
+```
+
+![image](https://user-images.githubusercontent.com/34318678/179923230-300cd835-6bac-44af-8683-237d640530f1.png)
+
+
+#### With AthensCairoGradientPaint
+
+We use `AthensCairoGradientPaint` to create a soft transition between multiple Color in Pharo. There is two type of gradiant we can make: linear or radial.
+
+Example with linear gradient:
+
+```st
+view := CadeView new open.
+
+shape := CadeShapeLeaf2D shape: (0@0 extent: 400@400).
+view addShape: shape.
+
+color := AthensCairoGradientPaint
+    createLinearGradient: { 
+	(0 -> Color red).
+	(0.2 -> Color pink).
+	(0.4 -> Color white).
+	(0.6 -> Color cyan).
+	(0.8 -> Color blue).
+	(1 -> Color yellow)}
+    start: 0@0
+    stop: 0@400.
+
+shape fillColor: color.
+```
+![image](https://user-images.githubusercontent.com/34318678/179930752-178291f8-3476-4174-bd5b-53206f05a7e1.png)
+![image](https://user-images.githubusercontent.com/34318678/179931170-2657a944-e4a8-4b72-b6f4-e52eb8fdf8f2.png)
+
+
+Example with radial gradient:
+```st
+view := CadeView new open.
+
+shape := CadeShapeLeaf2D shape: (0@0 extent: 400@400).
+view addShape: shape.
+
+color := AthensCairoGradientPaint
+    radialBetween: 200 @ 150
+    extending: 250
+    and: 0 @ 0
+    extending: 0
+    withColorRamp: { 
+        (0 -> Color black).
+        (0.1 -> Color blue).
+        (0.5 -> Color red).
+        (1 -> Color yellow) }.
+
+shape fillColor: color.
+```
+![image](https://user-images.githubusercontent.com/34318678/179925711-ab670867-b24e-4683-9c8e-6f10fe0fe724.png)
+![image](https://user-images.githubusercontent.com/34318678/179929322-f0012f2a-1223-4512-8ac8-a75c15fd66fd.png)
+
+
+
+
 ## Modifying the position of a shape
 
 It' possible to change the position of a shape in the model with different methods:
@@ -66,9 +161,7 @@ It' possible to change the position of a shape in the model with different metho
 * `y:` to change the vertical position of a shape.
 * `coordinates:` to change the horizontal and the vertical position of a shape.
 
-### An example
-
-Lets start by creating a simple hierachy of shapes. In a playground execute the following code:
+For example, lets start by creating a simple hierachy of shapes. In a playground execute the following code:
 
 ```st
 view := CadeView new open.
