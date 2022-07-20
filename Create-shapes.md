@@ -156,7 +156,7 @@ There are 2 methods to change the stroke arround a shape:
 * `strokeColor:` to just add a simple stroke arround the shape with a default size of 1 pixel.
 * `strokeColor:width:` to add a stroke and to precise it's size.
 
-You can add any color you want from `Color` or `AthensCairoGradientPaint`.
+You can add any color you want from `Color` or `AthensCairoGradientPaint`. Important to note, the interraction of a stroked shape is arround the shape and not arround the shape and the stroke.
 
 ```st
 view := CadeView new open.
@@ -173,18 +173,17 @@ shape2 := CadeShapeLeaf2D shape: (CadeCircle center: 200@300 radius: 50).
 shape2 fillColor: (Color red).
 view addShape: shape2.
 
+"We stroke the shapes"
 default strokeColor: Color black.
 shape1 strokeColor: Color black width: 40. 
-shape2 strokeColor: Color black translucent width: 40. 
+shape2 strokeColor: Color black translucent width: 40.
+
+"A bit of interraction on shape2"
+shape2 onEvent: #mouseEnter executeAction: [ shape2 fillColor: Color yellow ].
+shape2 onEvent: #mouseExit executeAction: [ shape2 fillColor: Color red ].
 ```
 
-![image](https://user-images.githubusercontent.com/34318678/179937979-f9a5741a-8e31-4eaf-9481-eeebb295ce99.png)
-
-Important to note, the interraction of a stroked shape is arround the shape and not arround the shape and the stroke. As an example:
-
 ![Pharo_VvQdgUwIRU](https://user-images.githubusercontent.com/34318678/179940066-0fcf1451-1a00-4383-8024-0ed52b5a87b6.gif)
-
-
 
 ## Modifying the position of a shape
 
